@@ -2,7 +2,7 @@ services:
   - type: web
     name: fittrack-gym-management
     runtime: docker
-    plan: starter
+    plan: free
     region: singapore
     healthCheckPath: /api/health
     envVars:
@@ -12,8 +12,3 @@ services:
         value: 4000
       - key: DATABASE_PATH
         value: /app/data/fittrack.sqlite
-    # Persistent disk keeps SQLite data across redeploys (requires starter+ plan on Render)
-    disk:
-      name: fittrack-data
-      mountPath: /app/data
-      sizeGB: 1
