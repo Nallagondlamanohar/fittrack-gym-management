@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #060809;
+    color: #f1f5f9;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #222c37 #0a0d10;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #0a0d10;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #222c37;
+    border-radius: 999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: #22c55e;
+  }
+}
+
+@layer components {
+  .ft-card {
+    @apply bg-obsidian-850 border border-obsidian-700/70 rounded-2xl shadow-card;
+  }
+
+  .ft-card-hover {
+    @apply ft-card transition-all duration-200 hover:border-neon-500/40 hover:shadow-glow;
+  }
+
+  .ft-input {
+    @apply w-full bg-obsidian-900 border border-obsidian-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500
+           focus:outline-none focus:border-neon-500 focus:ring-2 focus:ring-neon-500/20 transition-colors;
+  }
+
+  .ft-label {
+    @apply block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5;
+  }
+
+  .ft-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-neon-500 hover:bg-neon-400 text-obsidian-950 font-bold text-sm
+           px-4 py-2.5 rounded-xl transition-all duration-150 shadow-glow active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .ft-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-obsidian-800 hover:bg-obsidian-750 text-slate-100 border border-obsidian-700
+           font-semibold text-sm px-4 py-2.5 rounded-xl transition-all duration-150 active:scale-[0.98] disabled:opacity-50;
+  }
+
+  .ft-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30
+           font-semibold text-sm px-4 py-2.5 rounded-xl transition-all duration-150 active:scale-[0.98];
+  }
+}
+
+.bg-grid-glow {
+  background-image:
+    radial-gradient(ellipse 65% 45% at 50% -10%, rgba(34, 197, 94, 0.16), transparent),
+    linear-gradient(to right, rgba(34, 44, 55, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 44, 55, 0.25) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
